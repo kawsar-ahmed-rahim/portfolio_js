@@ -152,3 +152,21 @@ exports.update = async (req, res) => {
     });
   }
 };
+
+
+//! update user
+exports.upload = async (req, res) => {
+  try {
+    res.status(200).json({
+      success: true,
+      message: "File upload success.",
+      data: req.file
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      error: error.toString(),
+      message: "Something went wrong!",
+    });
+  }
+};

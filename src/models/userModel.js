@@ -9,8 +9,7 @@ const DataSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-    password: { type: String,
-         required: true },
+    password: { type: String, required: true },
   },
   {
     versionKey: false,

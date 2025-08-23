@@ -7,7 +7,10 @@ const portfolioController = require("../controllers/portfolioController.js");
 const serviceController = require("../controllers/serviceController.js");
 const contactController = require("../controllers/contactController.js");
 const testimonialController = require("../controllers/testimonialController.js");
+const blogController = require("../controllers/blogController.js");
+const commentController = require("../controllers/commentController.js");
 const middlewares = require("../middlewares/authVerification.js");
+const fileUploads = require("../middlewares/fileUploads.js");
 let router = express.Router();
 
 //! User
@@ -16,6 +19,11 @@ router.post("/login", userController.login);
 router.get("/user", middlewares, userController.user);
 router.get("/logout", middlewares, userController.logout);
 router.put("/update", middlewares, userController.update);
+
+
+// file upload
+router.post("/file-upload", middlewares, fileUploads.single('file'), userController.upload);
+
 
 //! Experience
 router.post(
@@ -129,13 +137,46 @@ router.delete(
 //! contact
 router.post("/create-contact", contactController.createContact);
 router.get("/all-contact", contactController.allContact);
-
 router.get("/single-contact/:id", contactController.singleContact);
-
 router.delete(
   "/delete-contact/:id",
   middlewares,
   contactController.deleteContact
+);
+
+
+//! blog
+router.post(
+  "/create-blog",
+  middlewares,
+  blogController.createBlog
+);
+router.get("/all-blog/:pageNo/:perPage", blogController.allBlog);
+
+router.get("/single-blog/:id", blogController.singleBlog);
+router.put(
+  "/update-blog/:id",
+  middlewares,
+  blogController.updateBlog
+);
+router.delete(
+  "/delete-blog/:id",
+  middlewares,
+  blogController.deleteBlog
+);
+
+//! comment
+router.post(
+  "/create-comment",
+  commentController.createComment
+);
+router.get("/all-comment", commentController.allComment);
+
+router.get("/single-comment/:id", commentController.singleComment);
+router.delete(
+  "/delete-comment/:id",
+  middlewares,
+  commentController.deleteComment
 );
 
 module.exports = router;
