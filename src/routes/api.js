@@ -21,7 +21,7 @@ router.get("/logout", middlewares, userController.logout);
 router.put("/update", middlewares, userController.update);
 
 
-// file upload
+//! file upload
 router.post("/file-upload", middlewares, fileUploads.single('file'), userController.upload);
 
 

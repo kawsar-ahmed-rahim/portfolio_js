@@ -1,6 +1,5 @@
 //ENV
 const dotENV = require("dotenv");
-// const bodyParser = require("body-parser");
 dotENV.config();
 
 const express = require("express");
@@ -48,8 +47,7 @@ mongoose.connect(url)
     console.log(err);
     
 });
-// Body parser implement
-// app.use(bodyParser.json());
+
 
 // Request rate limit
 let limiter = ratelimit({
@@ -58,22 +56,17 @@ let limiter = ratelimit({
  });
 app.use(limiter);
 
-// mongoose.connect(
-//     url
-//     { useNewUrlParser: true, useUnifiedTopology: true, autoIndex: true},
-//     () => console.log("Mongoose is connected")
-// );
-
 //default API router
 app.use("/api/v1", router)
 
 app.use(express.static('client'));
 app.use("/api/v1/get-file", express.static('uploads'));
+
 // Undefined Router
-// app.use("*",(req, res)=>{
-//     res.status(404).json({ status: "404", data: "Not found"});   
-// });
-// console.log("📍 Applying /api/v1 routes");
+app.use("*",(req, res)=>{
+     res.status(404).json({ status: "404", data: "Not found"});   
+ });
+console.log("📍 Applying /api/v1 routes");
 
 
 module.exports = app;

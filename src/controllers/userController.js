@@ -154,7 +154,7 @@ exports.update = async (req, res) => {
 };
 
 
-//! update user
+//! upload
 exports.upload = async (req, res) => {
   try {
     res.status(200).json({
