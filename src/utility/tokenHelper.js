@@ -3,9 +3,9 @@ const jwt = require("jsonwebtoken");
 exports.EncodeToken = (email, _id) => {
   let key = process.env.JWT_KEY;
   let expire = process.env.JWT_Expire_Time;
-  let paylaod = { email, _id };
+  let payload = { email, _id };
 
-  return jwt.sign(paylaod, key, { expiresIn: expire });
+  return jwt.sign(payload, key, { expiresIn: expire });
 };
 
 exports.decodeToken = (token) => {

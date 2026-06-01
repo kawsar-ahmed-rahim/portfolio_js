@@ -1,6 +1,7 @@
 const userModel = require("../models/userModel");
 const bcrypt = require("bcrypt");
 const { EncodeToken } = require("../utility/tokenHelper");
+
 //! Create User
 exports.register = async (req, res) => {
   try {
@@ -27,6 +28,7 @@ exports.login = async (req, res) => {
   try {
     let { email, password } = req.body;
 
+    // email check
     let user = await userModel.findOne({ email });
 
     if (!user) {
@@ -153,14 +155,13 @@ exports.update = async (req, res) => {
   }
 };
 
-
 //! upload
 exports.upload = async (req, res) => {
   try {
     res.status(200).json({
       success: true,
       message: "File upload success.",
-      data: req.file
+      data: req.file,
     });
   } catch (error) {
     res.status(500).json({

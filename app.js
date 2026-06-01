@@ -30,18 +30,19 @@ app.use(express.urlencoded({ limit: "10mb" }));
 
 // Database connect
 
-let url =
-  "mongodb+srv://kawsarrahim1512:12129588@rahim.tboosus.mongodb.net/portfolio?retryWrites=true&w=majority";
+let url = `mongodb://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_SHARDS}/${process.env.DB_NAME}?ssl=true&replicaSet=${process.env.REPLICA_SET}&authSource=admin`;
 
 let option = {
-  user: process.env.DB_USER,
-  user: process.env.DB_PASSWORD,
   autoIndex: true,
-  serverSelectionTimeoutMS: 50000,
+  serverSelectionTimeoutMS: 30000,
+  socketTimeoutMS: 45000,
+  connectTimeoutMS: 10000,
+  maxPoolSize: 10,
+  minPoolSize: 2,
 };
 
 mongoose
-  .connect(url)
+  .connect(url, option)
   .then((res) => {
     console.log("database connected.");
   })
