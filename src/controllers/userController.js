@@ -132,7 +132,7 @@ exports.update = async (req, res) => {
 
     let updatedData = { email };
 
-    // যদি password ফিল্ড থাকে, তবে সেটি bcrypt দিয়ে হ্যাশ করে আপডেট করতে হবে।
+    // if password exists, then that should be bcrypted by hashing and updated 
     if (password) {
       let hashPassword = await bcrypt.hash(password, 10);
       updatedData.password = hashPassword;
