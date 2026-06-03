@@ -4,10 +4,10 @@ const blogModel = require("../models/blogModel");
 //! blog create
 exports.createBlog = async (req, res) => {
   try {
-    let { title, category, img, description, sortDescription } = req.body;
+    let { title, category, img, description, shortDescription } = req.body;
 
     let data = await blogModel.create({
-     title, category, img, description, sortDescription
+     title, category, img, description, shortDescription
     });
 
     res.status(200).json({
@@ -50,7 +50,7 @@ exports.allBlog = async (req, res) => {
             },
             {
               $project : {
-                title:1, img : 1, category : 1, sortDescription: 1
+                title:1, img : 1, category : 1, shortDescription: 1
               }
             }
         ]
@@ -129,10 +129,10 @@ exports.singleBlog = async (req, res) => {
 exports.updateBlog = async (req, res) => {
   try {
     let { id } = req.params;
-    let { title, category, img, description, sortDescription } = req.body;
+    let { title, category, img, description, shortDescription } = req.body;
     let data = await blogModel.findByIdAndUpdate(
       id,
-      { title, category, img, description, sortDescription },
+      { title, category, img, description, shortDescription },
       { new: true }
     );
 

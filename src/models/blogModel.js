@@ -14,7 +14,7 @@ const DataSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    sortDescription: {
+    shortDescription: {
       type: String,
       required: true,
     },

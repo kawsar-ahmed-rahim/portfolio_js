@@ -73,7 +73,7 @@ exports.updateExperience = async (req, res) => {
     let data = await experienceModel.findByIdAndUpdate(
       id,
       { title, company, description, time },
-      { new: true }
+      { new: true },
     );
 
     res.status(200).json({

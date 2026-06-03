@@ -70,3 +70,4 @@ app.use("*", (req, res) => {
 console.log("📍 Applying /api/v1 routes");
 
 module.exports = app;
+  

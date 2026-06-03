@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+ const mongoose = require("mongoose");
 
 const DataSchema = new mongoose.Schema(
   {
@@ -9,7 +9,7 @@ const DataSchema = new mongoose.Schema(
     institute: {
       type: String,
       required: true,
-    },
+    }, 
     description: {
       type: String,
       required: true,
