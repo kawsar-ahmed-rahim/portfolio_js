@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const blogModel = require("../models/blogModel");
 
 //! blog create
-exports.createBlog = async (req, res) => {
+exports.createBlog = async (req, res) => {   
   try {
     let { title, category, img, description, shortDescription } = req.body;
 
@@ -58,8 +58,6 @@ exports.allBlog = async (req, res) => {
     }
 
     let blogs = await blogModel.aggregate([facetStage])
-
-    console.log(blogs);
 
     res.status(200).json({
       success: true,

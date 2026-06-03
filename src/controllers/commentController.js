@@ -67,7 +67,6 @@ exports.singleComment = async (req, res) => {
 exports.deleteComment = async (req, res) => {
   try {
     let { id } = req.params;
-
     let data = await commentModel.findByIdAndDelete(id);
 
     res.status(200).json({
