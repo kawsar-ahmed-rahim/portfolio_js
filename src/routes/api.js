@@ -180,4 +180,3 @@ router.delete(
   commentController.deleteComment
 );
 
-module.exports = router;
